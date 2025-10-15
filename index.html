@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ian Churchill - Photographer & Documentary Maker</title>
+  <meta name="description" content="Portfolio of a photographer and documentary producer: fashion, portraits (photo & pencil), and film." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- LightGallery (lightbox & video) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.8.3/css/lightgallery-bundle.min.css" />
+
+  <style>
+    :root{
+      --bg:#0b0b0b; --card:#0f1720; --muted:#9aa4b2; --accent:#ffffff;
+      --max-width:1200px;
+      font-family: Inter, system-ui, -apple-system, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--accent); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Layout */
+    .container{max-width:var(--max-width); margin:0 auto; padding:0 20px}
+    header{position:fixed; left:0; right:0; top:0; z-index:999; backdrop-filter: blur(6px); background:linear-gradient(180deg, rgba(5,5,5,0.35), rgba(5,5,5,0.15));}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; gap:12px; align-items:center}
+    .brand h1{font-family:'Playfair Display'; margin:0; font-size:20px; letter-spacing:0.6px}
+    nav a{color:var(--accent); text-decoration:none; margin-left:18px; font-weight:600; font-size:14px}
+
+    /* Hero */
+    .hero{height:100vh; display:grid; grid-template-rows:1fr; align-items:center; position:relative; overflow:hidden}
+    .hero__layer{position:absolute; inset:0; background-position:center; background-size:cover;}
+    .hero__overlay{position:relative; z-index:6; display:flex; flex-direction:column; gap:18px; align-items:flex-start; padding-left:6vw}
+    .eyebrow{font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:2px; font-size:12px}
+    .hero-title{font-family:'Playfair Display'; font-size:clamp(36px, 6vw, 84px); line-height:0.95; margin:0}
+    .hero-sub{max-width:720px; color:var(--muted); font-size:18px}
+    .cta{margin-top:18px; display:inline-block; border:1px solid rgba(255,255,255,0.12); padding:10px 14px; border-radius:6px; text-decoration:none; color:var(--accent); font-weight:600}
+
+    /* Sections */
+    section{padding:80px 0}
+    .section-title{font-family:'Playfair Display'; font-size:28px; margin:0 0 18px 0}
+    .muted{color:var(--muted)}
+
+    /* Gallery grid */
+    .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    @media(min-width:720px){ .grid{grid-template-columns:repeat(3,1fr);} }
+    .card{position:relative; overflow:hidden; border-radius:8px}
+    .card img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .7s ease}
+    .card:hover img{transform:scale(1.04)}
+    .card .caption{position:absolute; left:12px; bottom:12px; color:white; font-weight:600; font-size:13px; text-shadow:0 6px 18px rgba(0,0,0,0.6)}
+
+    /* About */
+    .about-grid{display:grid; grid-template-columns:1fr; gap:22px}
+    @media(min-width:900px){ .about-grid{grid-template-columns:1fr 420px} }
+    .bio{color:var(--muted)}
+    .bio .meta{color:var(--muted); font-size:14px}
+
+    /* Video thumb */
+    .video-thumb{position:relative; border-radius:8px; overflow:hidden}
+    .video-thumb img{width:100%; height:100%; object-fit:cover}
+    .play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.5); padding:18px; border-radius:50%}
+
+    /* Footer / Contact */
+    footer{padding:36px 0; border-top:1px solid rgba(255,255,255,0.04); margin-top:40px}
+    .social a{margin-right:12px; color:var(--muted); text-decoration:none}
+
+    /* Small utilities */
+    .center{display:flex; align-items:center; justify-content:center}
+    .lead{font-size:18px}
+
+    /* simple lazy image placeholder */
+    .placeholder{background:linear-gradient(90deg,var(--card),#0b1118); min-height:220px}
+
+    /* Smooth scroll */
+    html{scroll-behavior:smooth}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <h1>Your Name</h1>
+        <div class="muted">Photographer & Documentary Maker</div>
+      </div>
+      <nav>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#films">Films</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO with parallax layers (Rellax) -->
+    <section class="hero" id="home">
+      <!-- Background layers: you can replace URLs with your own high-res images -->
+      <div class="hero__layer" data-rellax-speed="-2" style="background-image:url('https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="hero__layer" data-rellax-speed="-0.6" style="filter:grayscale(0.05) brightness(.8); background-image:linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.18)), url(https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=80)"></div>
+
+      <div class="hero__overlay container">
+        <div class="eyebrow">Photographer & Documentary Producer</div>
+        <h2 class="hero-title">Visual storytelling through intimate portraits & documentary film</h2>
+        <p class="hero-sub">Fashion, portraiture (photo + pencil), and long-form documentary. I frame people with curiosity — crafting images that sit between reportage and editorial.</p>
+        <div>
+          <a class="cta" href="#portfolio">Explore the work</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Portfolio Sections -->
+    <section id="portfolio" class="container">
+      <h3 class="section-title">Portfolio</h3>
+      <p class="muted">Click an image to open the lightbox. Replace the images in <code>images/</code> with your own and commit to GitHub.</p>
+
+      <!-- Fashion -->
+      <h4 class="muted" style="margin-top:28px">Fashion Photography</h4>
+      <div id="fashion-gallery" class="grid" style="margin-top:12px">
+        <a class="card" data-lg-size="1600-1067" data-src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=80" data-sub-html="Fashion — 2023">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=60" alt="Fashion 1">
+        </a>
+        <a class="card" data-src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1600&q=80" data-sub-html="Runway — Paris">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=800&q=60" alt="Fashion 2">
+        </a>
+        <a class="card" data-src="https://images.unsplash.com/photo-1503342452485-86f7f1b9d7b6?auto=format&fit=crop&w=1600&q=80" data-sub-html="Studio Fashion">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1503342452485-86f7f1b9d7b6?auto=format&fit=crop&w=800&q=60" alt="Fashion 3">
+        </a>
+      </div>
+
+      <!-- Portraits Photo -->
+      <h4 class="muted" style="margin-top:28px">Portraits — Photography</h4>
+      <div id="portraits-photo" class="grid" style="margin-top:12px">
+        <a class="card" data-src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1600&q=80" data-sub-html="Portrait — London">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=60" alt="Portrait 1">
+        </a>
+        <a class="card" data-src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80" data-sub-html="Studio Portrait">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=60" alt="Portrait 2">
+        </a>
+        <a class="card" data-src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=1600&q=80" data-sub-html="Environmental Portrait">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=800&q=60" alt="Portrait 3">
+        </a>
+      </div>
+
+      <!-- Portraits — Pencil (drawings) -->
+      <h4 class="muted" style="margin-top:28px">Portraits — Pencil Drawings</h4>
+      <div id="portraits-drawn" class="grid" style="margin-top:12px">
+        <a class="card" data-src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80" data-sub-html="Pencil Study 1">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=60" alt="Drawing 1">
+        </a>
+        <a class="card" data-src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80" data-sub-html="Pencil Study 2">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60" alt="Drawing 2">
+        </a>
+        <a class="card" data-src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1600&q=80" data-sub-html="Pencil Study 3">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=60" alt="Drawing 3">
+        </a>
+      </div>
+
+    </section>
+
+    <!-- Films / Video -->
+    <section id="films" style="background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)">
+      <div class="container">
+        <h3 class="section-title">Films & Documentary</h3>
+        <p class="muted">Select a video to open it in a modal. Videos can be hosted on Vimeo/YouTube or self-hosted (MP4). LightGallery handles both.</p>
+
+        <div class="grid" style="margin-top:18px">
+          <a class="video-thumb" data-lg-size="1280-720" data-src="https://www.youtube.com/watch?v=ysz5S6PUM-U" data-sub-html="Short Documentary — 2024">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=60" alt="Film 1">
+            <div class="play">▶</div>
+          </a>
+          <a class="video-thumb" data-lg-size="1280-720" data-src="https://vimeo.com/76979871" data-sub-html="Festival Cut">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1510070009289-b5bc34383727?auto=format&fit=crop&w=1200&q=60" alt="Film 2">
+            <div class="play">▶</div>
+          </a>
+          <a class="video-thumb" data-src="https://images.unsplash.com/photo-1496284045406-d3e0b918d27f?auto=format&fit=crop&w=1600&q=80" data-sub-html="Behind the Scenes">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1496284045406-d3e0b918d27f?auto=format&fit=crop&w=1200&q=60" alt="BTS">
+            <div class="play">▶</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <h3 class="section-title">About</h3>
+          <p class="bio">I am a photographer and documentary producer based in [City]. My practice moves between fashion editorials, intimate portraiture (both photographic and pencil-drawn studies), and long-form documentary film. I focus on building trust with subjects and producing work that sits at the intersection of reportage and creative portraiture.</p>
+
+          <p class="meta">Selected credits: Editorial commissions, short documentary festivals, and collaborative projects with independent producers. Available for commissions and editorial work.</p>
+
+          <h4 style="margin-top:18px">Approach</h4>
+          <p class="muted">My process blends observation with collaboration — spending time with subjects, making studies (pencil and photo), and returning to edit sequences that respect both form and story.</p>
+        </div>
+
+        <aside>
+          <div style="border-radius:8px; overflow:hidden; background:#071018">
+            <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=900&q=60" alt="Behind the scenes" style="width:100%; height:100%; object-fit:cover; display:block">
+          </div>
+
+          <div style="margin-top:14px; color:var(--muted); font-size:14px">
+            <strong>Gear highlights</strong>
+            <ul>
+              <li>Full-frame DSLR & mirrorless bodies</li>
+              <li>Studio and location lighting</li>
+              <li>Film/analog scans and pencil sketch work</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h3 class="section-title">Contact</h3>
+        <p class="muted">For commissions, editorial inquiries, or to collaborate — email me or use the contact links below.</p>
+
+        <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:18px">
+          <a class="cta" href="mailto:you@example.com">Email: you@example.com</a>
+          <a class="cta" href="/assets/your-CV.pdf" target="_blank">Download CV</a>
+        </div>
+
+        <footer>
+          <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap">
+            <div class="muted">© "+new Date().getFullYear()+" Your Name</div>
+            <div class="social">
+              <a href="#">Instagram</a>
+              <a href="#">Vimeo</a>
+              <a href="#">LinkedIn</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts: Rellax (parallax), LightGallery (lightbox & video) -->
+  <script src="https://cdn.jsdelivr.net/npm/rellax@1.12.1/rellax.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.8.3/lightgallery.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.8.3/plugins/thumbnail/lg-thumbnail.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.8.3/plugins/video/lg-video.umd.min.js"></script>
+
+  <script>
+    // Initialize Rellax for parallax layers
+    document.addEventListener('DOMContentLoaded', function(){
+      try{
+        var rellax = new Rellax('.hero__layer', {center:false, wrapper:null, round:true});
+      }catch(e){console.warn('Rellax init failed', e)}
+
+      // Init lightGallery on all gallery containers
+      const options = {
+        plugins: [lgThumbnail, lgVideo],
+        speed: 600,
+        download: false,
+      };
+
+      // Fashion gallery
+      lightGallery(document.getElementById('fashion-gallery'), options);
+      lightGallery(document.getElementById('portraits-photo'), options);
+      lightGallery(document.getElementById('portraits-drawn'), options);
+
+      // Video gallery: attach to parent container
+      const filmAnchors = document.querySelectorAll('#films a');
+      filmAnchors.forEach(a => {
+        a.addEventListener('click', function(e){
+          e.preventDefault();
+          const src = a.getAttribute('data-src');
+          // open a dynamic lightGallery instance for this item
+          lightGallery(a, {
+            dynamic: true,
+            dynamicEl: [{ 'src': src, 'thumb': a.querySelector('img')?.src, 'subHtml': a.getAttribute('data-sub-html') }],
+            plugins: [lgVideo],
+          });
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>
